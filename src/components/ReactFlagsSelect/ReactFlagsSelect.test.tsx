@@ -141,7 +141,7 @@ describe("ReactFlagsSelect", () => {
       it("renders a list of all countries", () => {
         openOptions();
         const options = screen.getAllByRole("option");
-        expect(options.length).toBe(224);
+        expect(options.length).toBe(240);
       });
 
       it("renders the flag SVG of each country option", () => {
@@ -245,7 +245,7 @@ describe("ReactFlagsSelect", () => {
         fireEvent.change(searchInput, { target: { value: "Nigeri" } });
         expect(screen.queryByRole("option")).not.toBeInTheDocument();
 
-        fireEvent.change(searchInput, { target: { value: "Nai" } });
+        fireEvent.change(searchInput, { target: { value: "Naij" } });
         const updatedOptions = screen.getAllByRole("option");
         expect(updatedOptions.length).toBe(1);
       });
@@ -309,7 +309,7 @@ describe("ReactFlagsSelect", () => {
           blacklistCountries: true,
         });
         const options = screen.getAllByRole("option");
-        expect(options.length).toBe(218);
+        expect(options.length).toBe(234);
       });
 
       it("renders the placeholder if passed selected value is blacklisted", () => {
